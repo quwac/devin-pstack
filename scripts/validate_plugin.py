@@ -192,7 +192,7 @@ CURSOR_VOCABULARY_TOKENS = {
     'AskQuestion': re.compile(r'\bAskQuestion\b'),
     'run_in_background': re.compile(r'\brun_in_background\b'),
 }
-VOCABULARY_SCAN_ROOTS = ('skills', 'agents', 'automations', 'scripts')
+VOCABULARY_SCAN_ROOTS = ('skills', 'agents', 'scripts')
 # Fail-closed both ways: every entry must resolve to exactly one finding. An
 # entry matching nothing is stale and an entry matching several findings is
 # ambiguous — both fail, so an allowance can never hide a new occurrence.
@@ -356,7 +356,7 @@ def validate_markdown_links(errors: list[str]) -> None:
 
 
 def validate_cloud_reference_routing(errors: list[str], warnings: list[str]) -> None:
-    scan_roots = [ROOT / 'skills', ROOT / 'automations', ROOT / 'agents']
+    scan_roots = [ROOT / 'skills', ROOT / 'agents']
     files: list[Path] = []
     for base in scan_roots:
         if base.exists():
@@ -385,7 +385,7 @@ LANE_HISTORY_ALLOWLIST = {
 
 
 def validate_lane_names(errors: list[str]) -> None:
-    scan_roots = [ROOT / 'skills', ROOT / 'automations', ROOT / 'docs' / 'guide', ROOT / 'docs' / 'harness', ROOT / 'README.md']
+    scan_roots = [ROOT / 'skills', ROOT / 'docs' / 'guide', ROOT / 'docs' / 'harness', ROOT / 'README.md']
     files: list[Path] = []
     for root in scan_roots:
         if root.is_file():
@@ -478,7 +478,7 @@ NEVER_LOADING = ('~/.devin/skills',)
 
 
 def validate_never_loading_paths(errors: list[str]) -> None:
-    for base in (ROOT / 'skills', ROOT / 'docs', ROOT / 'automations', ROOT / 'agents', ROOT / 'README.md'):
+    for base in (ROOT / 'skills', ROOT / 'docs', ROOT / 'agents', ROOT / 'README.md'):
         files = [base] if base.is_file() else sorted(base.rglob('*.md')) if base.is_dir() else []
         for path in files:
             relpath = rel(path)
@@ -491,6 +491,38 @@ def validate_never_loading_paths(errors: list[str]) -> None:
             for bad in NEVER_LOADING:
                 if bad in text:
                     errors.append(f'{relpath} references {bad}, which is not a Devin skill search path; skills placed there never load (use ~/.config/devin/skills)')
+
+
+UNSAFE_COMMANDS = {
+    'PR merge command': re.compile(r'\bgh\s+pr\s+merge\b|\bpulls/[^\s/]+/merge\b|\bmergePullRequest\b'),
+    'auto-merge': re.compile(r'(?<![\w-])--auto(?![\w-])|\benablePullRequestAutoMerge\b'),
+    'sudo': re.compile(r'\bsudo\b'),
+    'download piped into a shell': re.compile(r'\b(?:curl|wget)\b[^\n|]*\|\s*(?:\S+\s+)?(?:ba|z)?sh\b'),
+    'bind to every network interface': re.compile(r'\b0\.0\.0\.0\b'),
+}
+
+
+def check_unsafe_commands(root: Path) -> list[str]:
+    """Flag commands that must never reach an agent through shipped instructions."""
+    errors: list[str] = []
+    for base in (root / 'skills', root / 'agents'):
+        for path in sorted(base.rglob('*')):
+            # Symlinks point at the repo's own root scripts/, not instructions.
+            if not path.is_file() or path.is_symlink() or 'node_modules' in path.parts:
+                continue
+            try:
+                text = read(path)
+            except UnicodeDecodeError:
+                continue
+            for number, line in enumerate(text.splitlines(), start=1):
+                for name, pattern in UNSAFE_COMMANDS.items():
+                    if pattern.search(line):
+                        errors.append(f'{path.relative_to(root)}:{number}: unsafe command ({name})')
+    return errors
+
+
+def validate_unsafe_commands(errors: list[str]) -> None:
+    errors.extend(check_unsafe_commands(ROOT))
 
 
 def validate_secrets(errors: list[str]) -> None:
@@ -558,6 +590,7 @@ def main() -> int:
     validate_context_pressure(errors)
     validate_never_loading_paths(errors)
     validate_cursor_vocabulary(errors)
+    validate_unsafe_commands(errors)
     validate_secrets(errors)
     validate_devin_runtime(errors, warnings)
     result = {

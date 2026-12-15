@@ -4,7 +4,9 @@
 # lists later upstream work that was already ported out of order, so it
 # is not counted as unported drift. Bump commit/version only inside a
 # sync PR, after porting every upstream change up to the new commit.
+# `dropped` lists upstream skills removed here on purpose (comma-separated).
 repo: cursor/plugins
 path: pstack
 commit: aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb
 version: 0.15.51
+dropped: make-bot-ui

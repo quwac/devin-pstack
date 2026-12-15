@@ -1,6 +1,22 @@
 # Changelog
 All notable changes to this port. Since 1.0.0, versioning follows the port rather than upstream pstack; older entries retain their upstream-tracking `+devin.N` names.
 
+## [Unreleased]
+
+Safety changes in the quwac fork.
+
+### Changed
+- Writes to Slack, Linear, and other shared tools need the user's go first; unattended runs and workers report a draft instead
+- No playbook merges a PR: Shipping, Autopilot-full, and Autopilot-stack stop at merge-ready and a human merges
+
+### Added
+- `validate_unsafe_commands` fails the validator when a merge command, `sudo`, an installer piped into a shell, or a bind to every network interface returns to `skills/` or `agents/`
+- `dropped:` key in `UPSTREAM`, so the drift check does not report skills removed on purpose
+
+### Removed
+- `make-bot-ui` skill (root installer pipe, server open to the network)
+- `automations/benny/` Slack triage pack
+
 ## [1.7.0]
 
 Lifecycle hooks arc, live-verified in real runtime sessions, plus the event-level evidence layer, native-primitive playbook modernization, and the upstream-sync/runtime-drift machine.

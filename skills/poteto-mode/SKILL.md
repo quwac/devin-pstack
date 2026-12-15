@@ -24,7 +24,7 @@ The remaining triggers live only here:
 - Before commit → `/deslop` from this plugin. Before review → **no-comments**.
 - Shipping UI / IDE / CLI → `control-ui` or `control-cli` from this plugin.
 - A number you measured → **benchmark-checklist**.
-- PR status → the **Babysit** playbook, not the built-in babysit guidance. Landing a green stack → the **Shipping** playbook.
+- PR status → the **Babysit** playbook, not the built-in babysit guidance. Getting a green stack ready for a human to merge → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
 - Long or unattended work → **show-me-your-work**.
 
@@ -73,11 +73,15 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Autonomy
 
-**Just do it.** Use any MCP tool. Reversible work and external actions (team chat, ticket updates, kicking off evals) proceed without asking.
+**Just do it.** Read with any MCP tool. Reversible work inside the repo and kicking off evals proceed without asking.
+
+**Ask before you write to a shared tool.** Posting, editing, reacting, or changing a status in team chat (Slack, Teams), a tracker (Linear, Jira, GitHub issues), shared docs (Notion), or email needs the user's explicit go first. Show the destination and the exact text, then wait for the answer. One go covers that one write. When nobody can answer, as in an unattended run or a subagent, do not write: put the draft in your report. Opening this run's own PR and replying on it are not covered by this rule.
+
+**A human merges.** Never merge a PR, by CLI, API, auto-merge, merge queue, or a push to trunk. Stop at merge-ready and hand over the link, even when the request says "land" or "ship".
 
 **Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages. Quota-spending actions pause too: no cloud session or paid-model call proceeds without the cost-approval rule below — explicit user approval of the mode, or a pre-approved `pstack-models.md` envelope.
 
-**Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
+**Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going. None of them lifts the two rules above on shared tools and merging.
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
 

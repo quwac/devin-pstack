@@ -43,7 +43,7 @@ python3 scripts/route_execution.py --capabilities <probe.json> --require <capabi
 | PR watching / live takeover | launchd watcher or open-turn loop using `gh`; the watcher session fixes and pushes, not just reports |
 | Review triage | `gh api` review comments + local triage |
 | Fleet | macOS native lane + Linux lanes in Docker; Windows is a coverage gap stated in the report |
-| Automations | launchd triggers installed per automation (`scripts/local_schedule.py`); benny runs as headless triage sessions |
+| Automations | launchd triggers installed per automation (`scripts/local_schedule.py`) |
 | Local memory/recall | `scripts/local_sessions.py`, read-only, schema-probed |
 | Zero-quota fan-out | Human-started free cloud workers: user starts N ≤ plan cap (Pro 2 / Max 4) sessions in the webapp/Desktop picker; automation prepares briefs and drains via `scripts/cloud_session.py drain` — see the `cloud-free-workers` playbook |
 

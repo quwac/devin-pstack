@@ -1,1 +1,0 @@
-../../../scripts/local_schedule.py

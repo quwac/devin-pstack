@@ -48,7 +48,7 @@ Devin gives these skills capabilities they never had on Cursor:
 | Same-machine inner loop | `run_subagent` workers explore, edit, verify, and control local UI in Desktop | Shared workspace subagents |
 | Isolation | Worktrees by default; seatbelt sandbox or Docker containers when stronger isolation is needed | Manual worktree management |
 | Cross-platform verification | `fleet` covers macOS native plus Linux lanes in Docker; Windows is a stated coverage gap | Single-machine only |
-| PR watching | Interactive `gh` loops in-session, or launchd-installed watchers that resume the session headlessly for unattended drive-to-merge | `watch-pr` polling scripts |
+| PR watching | Interactive `gh` loops in-session, or launchd-installed watchers that resume the session headlessly for unattended drive-to-merge-ready (a human merges) | `watch-pr` polling scripts |
 | Review triage | `gh api` review comments plus local triage loop | Bugbot scraping heuristics |
 | Long-running work | launchd LaunchAgents running `caffeinate devin -r <session> -p` headlessly — built for overnight autopilot while the Mac is awake; a live overnight run is still unproven | `/loop` timer prompts |
 | Local recall | Read-only Desktop session database adapter, schema-probed and workspace-scoped | Transcript globbing |
@@ -122,7 +122,7 @@ Verify any local install: `devin skills list | grep swarm` and `bash scripts/ins
 
 ## What's inside
 
-**63 skills + 2 subagent profiles + 25 playbooks** — skills in `skills/`, profiles in `agents/`, playbooks under `skills/poteto-mode/playbooks/` — grouped by what they do for you:
+**62 skills + 2 subagent profiles + 25 playbooks** — skills in `skills/`, profiles in `agents/`, playbooks under `skills/poteto-mode/playbooks/` — grouped by what they do for you:
 
 <details open>
 <summary><b>Orchestration & fan-out</b> — run many agents, one answer</summary>
@@ -192,8 +192,6 @@ Each is a skill that fires at the moment its judgment applies — e.g. `laziness
 
 **Agents** — local custom subagent profiles and cloud prompt briefs: `agents/poteto-agent.md`, `agents/comment-sicko.md`.
 
-**Automations** — `automations/benny/`: a Slack bug-triage + reproduce-and-fix pack ported to `devin_automation_manage`, with its own 3 skills (`setup-benny`, `triage-issue-reports`, `reproduce-and-fix-issues`). Copy the pack into a target repo to use it.
-
 **Docs** — start here:
 
 | Doc | Contents |
@@ -218,7 +216,6 @@ Each is a skill that fires at the moment its judgment applies — e.g. `laziness
 - ✅ Redaction hook verified mechanically (contract roundtrip, per-pattern precision, context gating, opt-out, fail-open, sub-budget scan) and live: in a real session AWS-format secrets in a file-read tool result were replaced before reaching the model — the plaintext never entered the transcript and the agent could not repeat it.
 - ⚠️ The launchd scheduler is implemented and probed but has not run a live overnight job yet; CLI auth is the one-time activation prerequisite, and unattended modes degrade gracefully without it.
 - ⚠️ Background subagent permission behavior is documented from Devin docs but still needs a live foreground/background matrix on each installation.
-- ⚠️ The `benny` automation pack is documented and lane-gated but has not run a live Slack trigger yet.
 
 ## Repository layout
 
@@ -230,10 +227,9 @@ scripts/hooks/              # pstack-routing.mjs, pstack-guard.mjs, pstack-redac
 scripts/local_schedule.py     # launchd durability layer for unattended local runs
 scripts/                    # Probes, validator, router, local session adapter
 tests/                      # stdlib unit tests
-skills/                     # 63 skills (poteto-mode, swarm, principles, ...)
+skills/                     # 62 skills (poteto-mode, swarm, principles, ...)
   poteto-mode/playbooks/    # shipping, babysit, autopilot, fleet, ...
 agents/                     # poteto-agent, comment-sicko
-automations/benny/          # Slack triage + reproduce-and-fix automation pack
 assets/logo.png             # otter eating a sweet potato
 docs/guide/                 # 10-part walkthrough
 docs/harness/               # adaptation tables + verification matrix

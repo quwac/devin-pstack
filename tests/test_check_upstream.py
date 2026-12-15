@@ -179,6 +179,15 @@ class ClassifyTests(unittest.TestCase):
                          {'swarm': ['references/extra.md']})
 
 
+class DroppedSkillsTests(unittest.TestCase):
+    def test_parses_dropped_list(self):
+        self.assertEqual(cu.dropped_skills({'dropped': 'make-bot-ui, other'}),
+                         ['make-bot-ui', 'other'])
+
+    def test_missing_key_drops_nothing(self):
+        self.assertEqual(cu.dropped_skills({}), [])
+
+
 class RenderMarkdownTests(unittest.TestCase):
     def test_report_contains_counts_and_commit_links(self):
         report = {
