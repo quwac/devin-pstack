@@ -38,7 +38,7 @@ bash scripts/install_local.sh
 bash scripts/install_local.sh --status
 ```
 
-期待される出力は `linked=63 missing=0 stale=0 agents_linked=2` で始まります — 全スキルリンク済み、欠損なし。どちらの経路でも、Devin セッションで `/` と打ってリストを見てください: `/poteto-mode`、`/swarm`、`/deslop` たちがいます。CLI からは `devin skills list | grep swarm` で行が出ます。
+期待される出力は `linked=62 missing=0 stale=0 agents_linked=2` で始まります — 全スキルリンク済み、欠損なし。どちらの経路でも、Devin セッションで `/` と打ってリストを見てください: `/poteto-mode`、`/swarm`、`/deslop` たちがいます。CLI からは `devin skills list | grep swarm` で行が出ます。
 
 何か欠けている場合、[`docs/harness/local.md`](harness/local.md) がトラブルシューティングのリファレンスです。
 

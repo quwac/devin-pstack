@@ -48,7 +48,7 @@ Devin はこれらのスキルに、Cursor では持ち得なかった能力を�
 | 同一マシンのインナーループ | `run_subagent` ワーカーが Desktop 内で探索・編集・検証・ローカル UI 操作を行う | 共有ワークスペースのサブエージェント |
 | 分離 | デフォルトでワークツリー。より強い分離が要るときは seatbelt サンドボックスか Docker コンテナ | 手動のワークツリー管理 |
 | クロスプラットフォーム検証 | `fleet` が macOS ネイティブと Docker 内 Linux レーンをカバー。Windows は明示されたカバレッジギャップ | 単一マシンのみ |
-| PR 監視 | セッション内の対話的 `gh` ループ、または launchd インストール済みウォッチャーがヘッドレスにセッションを再開して無人でマージまで駆動 | `watch-pr` ポーリングスクリプト |
+| PR 監視 | セッション内の対話的 `gh` ループ、または launchd インストール済みウォッチャーがヘッドレスにセッションを再開して無人でマージ可能な状態まで駆動(マージは人がする) | `watch-pr` ポーリングスクリプト |
 | レビュートリアージ | `gh api` レビューコメント + ローカルトリアージループ | Bugbot スクレイピングヒューリスティクス |
 | 長時間稼働 | launchd LaunchAgents が `caffeinate devin -r <session> -p` をヘッドレスに実行 — Mac が起きている間の夜間オートパイロット用に構築。ライブの夜間実行はいまだ未証明 | `/loop` タイマープロンプト |
 | ローカル想起 | 読み取り専用 Desktop セッションデータベースアダプタ、スキーマプローブ済み・ワークスペーススコープ | トランスクリプトの glob 検索 |
@@ -122,7 +122,7 @@ Devin はこれらのスキルに、Cursor では持ち得なかった能力を�
 
 ## 中身
 
-**63 スキル + 2 サブエージェントプロファイル + 25 プレイブック** — スキルは `skills/`、プロファイルは `agents/`、プレイブックは `skills/poteto-mode/playbooks/` — あなたのために何をするかでグループ化:
+**62 スキル + 2 サブエージェントプロファイル + 25 プレイブック** — スキルは `skills/`、プロファイルは `agents/`、プレイブックは `skills/poteto-mode/playbooks/` — あなたのために何をするかでグループ化:
 
 <details open>
 <summary><b>オーケストレーション & ファンアウト</b> — 多数のエージェントを走らせ、答えは 1 つ</summary>
@@ -192,8 +192,6 @@ Devin はこれらのスキルに、Cursor では持ち得なかった能力を�
 
 **エージェント** — ローカルカスタムサブエージェントプロファイルとクラウドプロンプトブリーフ: `agents/poteto-agent.md`、`agents/comment-sicko.md`。
 
-**オートメーション** — `automations/benny/`: `devin_automation_manage` に移植された Slack バグトリアージ + 再現&修正パックで、独自の 3 スキル(`setup-benny`、`triage-issue-reports`、`reproduce-and-fix-issues`)を持ちます。使うには対象リポジトリにパックをコピーしてください。
-
 **ドキュメント** — ここから:
 
 | ドキュメント | 内容 |
@@ -218,7 +216,6 @@ Devin はこれらのスキルに、Cursor では持ち得なかった能力を�
 - ✅ 秘匿化フックは機械的に(契約ラウンドトリップ、パターンごとの精度、コンテキストゲーティング、オプトアウト、フェイルオープン、制限時間内スキャン)、かつライブで検証済みです: 実際のセッションでファイル読み取りツール結果内の AWS 形式シークレットがモデルに届く前に置き換えられ — 平文はトランスクリプトに一度も入らず、エージェントはそれを復唱できませんでした。
 - ⚠️ launchd スケジューラは実装・プローブ済みですが、まだライブの夜間ジョブを実行していません。CLI 認証は一度きりの有効化前提条件であり、無人モードはそれなしでもグレースフルに機能低下します。
 - ⚠️ バックグラウンドサブエージェントのパーミッション挙動は Devin ドキュメントから文書化されていますが、各インストールでライブのフォアグラウンド/バックグラウンドマトリクスがまだ必要です。
-- ⚠️ `benny` オートメーションパックは文書化・レーンゲート済みですが、まだライブの Slack トリガーを実行していません。
 
 ## リポジトリレイアウト
 
@@ -230,10 +227,9 @@ scripts/hooks/              # pstack-routing.mjs, pstack-guard.mjs, pstack-redac
 scripts/local_schedule.py     # launchd durability layer for unattended local runs
 scripts/                    # Probes, validator, router, local session adapter
 tests/                      # stdlib unit tests
-skills/                     # 63 skills (poteto-mode, swarm, principles, ...)
+skills/                     # 62 skills (poteto-mode, swarm, principles, ...)
   poteto-mode/playbooks/    # shipping, babysit, autopilot, fleet, ...
 agents/                     # poteto-agent, comment-sicko
-automations/benny/          # Slack triage + reproduce-and-fix automation pack
 assets/logo.png             # otter eating a sweet potato
 docs/guide/                 # 10-part walkthrough
 docs/harness/               # adaptation tables + verification matrix

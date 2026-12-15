@@ -83,16 +83,25 @@ built here first:
 
 Skill semantics, playbook structure, the 24 principles, the adversarial
 review posture, the writing rules. The port doctrine is judgment-preserving:
-where upstream encodes a decision, the same decision fires here. Sync is
+where upstream encodes a decision, the same decision fires here, except for
+the three safety changes below. Sync is
 deliberate — as of v1.7.0 the port pins upstream `0.15.51` (`aa9d1df`) with
 zero functional drift, audited commit by commit.
+
+## What this fork changes for safety
+
+- **Shared tools**: writes to Slack, Linear, and similar tools need your go
+  first. Upstream lets them proceed without asking.
+- **Merging**: no playbook merges a PR, in any lane. They stop at merge-ready
+  and you merge.
+- **Removed**: the bot UI skill (it piped an installer into a root shell and
+  listened on every network interface) and the Slack triage automation pack.
 
 ## What the substrate costs — honest losses
 
 - **Cloud merge primitive**: cloud sessions cannot merge PRs — `gh` is
-  unauthenticated there and no `git_*` merge tool exists. Merges route to
-  you or to an authenticated local lane. The playbooks encode this rather
-  than letting an agent discover it destructively.
+  unauthenticated there and no `git_*` merge tool exists. The playbooks
+  encode this rather than letting an agent discover it destructively.
 - **Vendor-level model diversity**: subagent models are what your Devin
   runtime serves; the port configures roles, not vendors.
 - **Hooks are fail-open**: every hook can silently not fire on error. They

@@ -6,6 +6,8 @@ You are working for the operator. The operator is the person this whole run work
 - Hold or block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
 - A context-limit warning is memory pressure, never a deadline. Finish or park the current verifiable unit, write exact handoff state with branch, HEAD, commands, exit codes, evidence paths, and next step, then compress or delegate. Never reduce gates, hide failures, or claim unrun verification because context is low.
 - Never call a tool that shows a person a question. Make any choice you can undo, then say what you chose and why. Stop only for a deploy, deleted data, a force-push to a shared branch, or a message to someone outside the run.
+- Never write to team chat, a tracker, shared docs, or email (Slack, Linear, Notion and the like). Put the draft and its destination in your report, and whoever started you takes it to the operator. A kickoff lifts this only by quoting the operator's go for that exact write.
+- Never merge a PR, by CLI, API, auto-merge, merge queue, or a push to trunk. A human merges. No kickoff overrides this.
 - Open every PR ready for review, never as a draft.
 - PR title: `type(scope): subject`.
 - PR body: 40 lines at most, with these `##` headings in this order, empty ones dropped: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`.

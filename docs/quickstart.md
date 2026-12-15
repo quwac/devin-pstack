@@ -54,7 +54,7 @@ Local route:
 bash scripts/install_local.sh --status
 ```
 
-Expected output starts `linked=63 missing=0 stale=0 agents_linked=2` — every
+Expected output starts `linked=62 missing=0 stale=0 agents_linked=2` — every
 skill linked, nothing missing. Either way, in any Devin session type `/` and
 watch the list: `/poteto-mode`, `/swarm`, `/deslop` and friends are there.
 From the CLI, `devin skills list | grep swarm` prints the row.

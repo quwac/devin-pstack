@@ -53,7 +53,7 @@ Unauthenticated GitHub API calls are rate-limited to 60/hr per IP; set
 
 | Path | Contents |
 |---|---|
-| `skills/` | The 63 skills; shared scripts are reached through committed intra-repo symlinks |
+| `skills/` | The 62 skills; shared scripts are reached through committed intra-repo symlinks |
 | `agents/` | Subagent profiles (`poteto-agent`, `comment-sicko`) |
 | `scripts/` | Validator, execution router, probes, launchd layer. Single source at repo root |
 | `tests/` | stdlib `unittest` suite |

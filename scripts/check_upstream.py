@@ -54,6 +54,11 @@ def parse_pin(text: str) -> dict[str, str]:
     return pin
 
 
+def dropped_skills(pin: dict[str, str]) -> list[str]:
+    """Upstream skills this repo removed on purpose; not drift."""
+    return [name.strip() for name in pin.get('dropped', '').split(',') if name.strip()]
+
+
 def api_get(path: str, token: str | None):
     url = path if path.startswith('http') else f'{API}/{path}'
     req = urllib.request.Request(
@@ -231,6 +236,9 @@ def build_report(repo_root: Path, token: str | None) -> dict:
     pin_tree = skill_blobs_at(repo, base, pin['commit'], token)
     head_tree = skill_blobs_at(repo, base, head_sha, token)
     local = local_skill_files(repo_root / 'skills')
+    for skill in dropped_skills(pin):
+        pin_tree.pop(skill, None)
+        head_tree.pop(skill, None)
 
     report = {
         'repo': repo,

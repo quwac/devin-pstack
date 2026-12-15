@@ -49,6 +49,6 @@ or value the tool schema rejects.
 ## What does not translate
 
 Cloud-resident resources (cloud session history, cloud agent modes, Devin
-automations, the benny pack's Slack-integrated triage) have no local
+automations) have no local
 equivalent in any harness, including this one — that is the `blocked`
 contract, not a Claude Code limitation.

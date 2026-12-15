@@ -93,7 +93,6 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
 | Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`/no-prose`](../no-prose/SKILL.md) |
-| Build a page whose buttons wake a Devin automation over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 | Strip agent slop out of a diff before committing | [`/deslop`](../deslop/SKILL.md) |
 | Verify a real UI or CLI the way a user would drive it | [`/control-ui`](../control-ui/SKILL.md), [`/control-cli`](../control-cli/SKILL.md) |
 | Learn the expert words for what they're building, including words borrowed from neighboring fields, with every cited source checked, and get their description rewritten with them | [`/reframe`](../reframe/SKILL.md) |
@@ -120,16 +119,16 @@ Boundaries:
 
 Playbooks are step lists inside `/poteto-mode`, not skills, so they have no slash command. Inside `/poteto-mode`, describing the task picks one, and these phrases name one directly:
 
-- "babysit this pr" or "check on pr 123" runs Babysit. It drives the PR to merge-ready and stops there. It doesn't merge unless the user asks to merge, land, or ship.
-- "land the stack" runs Shipping.
+- "babysit this pr" or "check on pr 123" runs Babysit. It drives the PR to merge-ready and stops there.
+- "land the stack" runs Shipping. It verifies the stack and hands it to the user in merge order. No playbook merges a PR; the user does.
 - "take over this branch" runs Session pickup.
 - "pause safely" runs Pause safely.
-- "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
+- "full autopilot on this queue" runs Autopilot-full, for independent PRs. "autopilot this stack" runs Autopilot-stack, for PRs that build on each other. Both stop at merge-ready.
 - "run the eval playbook" runs Eval.
 - "dogfood this skill" runs Dogfooding a skill.
 - "fan out on free cloud workers" or "run this on free sessions" runs Cloud free workers — the human-started zero-quota pattern. "Run a fleet of free workers over these missions" runs its Free-fleet orchestration section.
 
-Without `/poteto-mode`, a phrase such as "babysit this pr" runs ad-hoc instead of following the playbook. The Playbooks section of [`poteto-mode`](../poteto-mode/SKILL.md) lists every playbook. [Guide page 6](../../docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.
+Without `/poteto-mode`, a phrase such as "babysit this pr" runs ad-hoc instead of following the playbook. The Playbooks section of [`poteto-mode`](../poteto-mode/SKILL.md) lists every playbook. [Guide page 6](../../docs/guide/06-verify-and-ship.md) covers opening, babysitting, and shipping a PR.
 
 pstack has no planning skill of its own. For work that spans phases or stacked PRs, asking `/poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.
 
